@@ -238,6 +238,10 @@ namespace TUFF.TUFFEditor
             {
                 AddEvent(new PlayAnimationAction(), eventList, eventListPDs);
             }
+            if (GUILayout.Button(new GUIContent("Change Animator", "Swaps the Animator properties for a Scene Character or a Follower Instance.")))
+            {
+                AddEvent(new ChangeAnimatorAction(), eventList, eventListPDs);
+            }
             if (GUILayout.Button(new GUIContent("Change Animation Pack", "Swaps the animation pack for a Scene Character or a Follower Instance.")))
             {
                 AddEvent(new ChangeAnimationPackAction(), eventList, eventListPDs);
