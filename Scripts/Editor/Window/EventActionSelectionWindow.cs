@@ -328,6 +328,10 @@ namespace TUFF.TUFFEditor
             {
                 AddEvent(new ShakeCameraAction(), eventList, eventListPDs);
             }
+            if (GUILayout.Button(new GUIContent("Rotate Camera", "Tilts a camera with the desired properties.")))
+            {
+                AddEvent(new RotateCameraAction(), eventList, eventListPDs);
+            }
             EditorGUILayout.EndVertical();
             GUI.backgroundColor = oldColor;
         }

@@ -13,7 +13,7 @@ namespace TUFF
         public ShakeCameraAction()
         {
             eventName = "Shake Camera";
-            eventColor = new Color(1f, 1f, 0.7f, 1f);
+            eventColor = EventGUIColors.screenEffects;
         }
         public override void Invoke()
         {

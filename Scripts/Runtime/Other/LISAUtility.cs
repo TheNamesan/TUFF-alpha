@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Localization.Settings;
 using UnityEngine.Localization.Tables;
+using DG.Tweening;
 
 namespace TUFF
 {
@@ -248,6 +249,11 @@ namespace TUFF
                 default:
                     return null;
             }
+        }
+        public static void KillTween(ref Tween tween)
+        {
+            tween?.Kill();
+            tween = null;
         }
         /// <summary>
         /// Assigns the locale at index.

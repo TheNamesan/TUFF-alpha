@@ -55,7 +55,9 @@ namespace TUFF
         [HideInInspector] public Vector3 orgPosition;
         private Vector2 min { get { return si.trueMin; } }
         private Vector2 max { get { return si.trueMax; } }
-        private Tween tween;
+        private Tween moveTween;
+        private Tween shakeTween;
+        private Tween rotateTween;
 
         private void Awake()
         {
@@ -242,7 +244,7 @@ namespace TUFF
             if (cameraMove == null) return;
             bool rememberToEnableCamera = false;
             DisableCameraFollow(true);
-            KillTween();
+            LISAUtility.KillTween(ref moveTween);
             Vector3 target = Vector3.zero;
             switch (cameraMove.moveCameraType)
             {
@@ -284,28 +286,28 @@ namespace TUFF
 
         private void MoveCameraToTarget(CameraMove cameraMove, bool rememberToEnableCamera, Vector3 target)
         {
-            tween = transform.DOMove(
+            moveTween = transform.DOMove(
                                     target,
                                     cameraMove.timeDuration)
                                     .SetEase(cameraMove.easeType)
                                     .OnComplete(() =>
                                     {
-                                        KillTween();
+                                        LISAUtility.KillTween(ref moveTween);
                                         if (rememberToEnableCamera) DisableCameraFollow(false);
                                         cameraMove.onMovementEnd?.Invoke();
                                     });
             if (cameraMove.timeDuration <= 0)
             {
-                tween.Complete();
+                moveTween.Complete();
             }
         }
 
         public void ShakeCamera(CameraShake cameraShake)
         {
             DisableCameraFollow(true);
-            KillTween();
+            LISAUtility.KillTween(ref shakeTween);
             if (!cameraShake.enableFadeOut) orgPosition = transform.position;
-            tween = transform.DOShakePosition(
+            shakeTween = transform.DOShakePosition(
                     cameraShake.timeDuration,
                     new Vector3(cameraShake.shakeStrength.x, cameraShake.shakeStrength.y, 0),
                     cameraShake.vibrato,
@@ -316,10 +318,27 @@ namespace TUFF
                 .OnComplete(() =>
                 {
                     if (!cameraShake.enableFadeOut) transform.position = orgPosition;
-                    KillTween();
+                    LISAUtility.KillTween(ref shakeTween);
                     DisableCameraFollow(cameraShake.disableCameraFollow);
                     cameraShake.onShakeEnd?.Invoke();
                 });
+        }
+
+        public void RotateCamera(CameraRotate cameraRotate)
+        {
+            LISAUtility.KillTween(ref rotateTween);
+            Vector3 target = new Vector3(0, 0, cameraRotate.targetRotation);
+            rotateTween = transform.DORotate(target, cameraRotate.timeDuration, cameraRotate.rotateMode)
+                .SetEase(cameraRotate.easeType)
+                .OnComplete(() =>
+                {
+                    LISAUtility.KillTween(ref rotateTween);
+                    cameraRotate.onRotationEnd?.Invoke();
+                });
+            if (cameraRotate.timeDuration <= 0)
+            {
+                rotateTween.Complete();
+            }
         }
         public Vector3 ClampVector(Vector3 vector)
         {
@@ -335,11 +354,6 @@ namespace TUFF
                 );
 
             return vector;
-        }
-        void KillTween()
-        {
-            tween.Kill();
-            tween = null;
         }
     }
 }
