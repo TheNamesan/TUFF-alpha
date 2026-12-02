@@ -1839,6 +1839,14 @@ namespace TUFF
         {
             return touchingWalkableNormal.y <= maxNormalDirection && IsSlope(touchingWalkableNormal);
         }
+        public bool IsUpSlope()
+        {
+            return IsOnSlope() && rb.linearVelocity.y > 0;
+        }
+        public bool IsDownSlope()
+        {
+            return IsOnSlope() && rb.linearVelocity.y < 0;
+        }
         public bool WasOnSlope()
         {
             return lastTouchingWalkableNormal.y <= maxNormalDirection && IsSlope(lastTouchingWalkableNormal);

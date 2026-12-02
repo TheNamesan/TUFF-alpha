@@ -7,7 +7,7 @@ namespace TUFF
     public enum AnimationNamesType
     {
         StandingR, StandingL, StandingU, StandingD,
-        WalkR, WalkL,
+        WalkR, WalkL, WalkRUp, WalkLUp,
         RunR, RunL,
         RunPrepR, RunPrepL, SkidR, SkidL,
         RunUnprepR, RunUnprepL,
@@ -27,7 +27,7 @@ namespace TUFF
         public readonly string[] animNames =
         {
             "StandingR", "StandingL", "StandingU", "StandingD",
-            "WalkR", "WalkL",
+            "WalkR", "WalkL", "WalkRUp", "WalkLUp",
             "RunR", "RunL",
             "RunPrepR", "RunPrepL", "SkidR", "SkidL",
             "RunUnprepR", "RunUnprepL",
@@ -169,6 +169,10 @@ namespace TUFF
                     {
                         SetAnimationWait();
                         return "RunTransition" + postfix;
+                    }
+                    if (c.IsUpSlope())
+                    {
+                        return "Walk" + postfix + "Up";
                     }
                     return "Walk" + postfix;
                 case CharacterStates.Falling:

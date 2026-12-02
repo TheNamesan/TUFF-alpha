@@ -23,6 +23,8 @@ namespace TUFF
         [Header("Run")]
         public AnimationClip walkR;
         public AnimationClip walkL;
+        public AnimationClip walkRUp;
+        public AnimationClip walkLUp;
         public AnimationClip runR;
         public AnimationClip runL;
         public AnimationClip runPrepR;
@@ -74,6 +76,8 @@ namespace TUFF
                 case AnimationNamesType.StandingD: clip = standingAnimD; break;
                 case AnimationNamesType.WalkR: clip = walkR; break;
                 case AnimationNamesType.WalkL: clip = walkL; break;
+                case AnimationNamesType.WalkRUp: clip = walkRUp; break;
+                case AnimationNamesType.WalkLUp: clip = walkLUp; break;
                 case AnimationNamesType.RunR: clip = runR; break;
                 case AnimationNamesType.RunL: clip = runL; break;
                 case AnimationNamesType.RunPrepR: clip = runPrepR; break;
