@@ -13,19 +13,7 @@ namespace TUFF.TUFFEditor
             EditorGUILayout.BeginHorizontal();
             var targetCamera = targetProperty.FindPropertyRelative(nameof(RotateCameraAction.targetCamera));
             EditorGUILayout.PropertyField(targetCamera);
-            if (GUILayout.Button(new GUIContent("Assign Main Camera"), GUILayout.MaxWidth(200)))
-            {
-                Camera camera = Camera.main;
-                if (camera != null)
-                {
-                    if (camera.TryGetComponent<CameraFollow>(out var follow))
-                    {
-                        targetCamera.objectReferenceValue = follow;
-                    }
-                    else Debug.LogWarning($"Main Camera ({camera}) does not contain Camera Follow component!");
-                }
-                else Debug.LogWarning("No Main Camera found!");
-            }
+            LISAEditorUtility.DrawGUILayoutAssignMainCameraButton(targetCamera);
             EditorGUILayout.EndHorizontal();
             EditorGUILayout.PropertyField(targetProperty.FindPropertyRelative(nameof(RotateCameraAction.cameraRotate)));
             EditorGUILayout.PropertyField(targetProperty.FindPropertyRelative(nameof(RotateCameraAction.waitForCompletion)));

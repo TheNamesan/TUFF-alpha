@@ -10,8 +10,13 @@ namespace TUFF.TUFFEditor
     {
         public override void InspectorGUIContent()
         {
-            EditorGUILayout.PropertyField(targetProperty.FindPropertyRelative("targetCamera"));
-            EditorGUILayout.PropertyField(targetProperty.FindPropertyRelative("cameraShake"));
+            EditorGUILayout.BeginHorizontal();
+            var targetCamera = targetProperty.FindPropertyRelative(nameof(ShakeCameraAction.targetCamera));
+            EditorGUILayout.PropertyField(targetCamera);
+            LISAEditorUtility.DrawGUILayoutAssignMainCameraButton(targetCamera);
+            EditorGUILayout.EndHorizontal();
+            EditorGUILayout.PropertyField(targetProperty.FindPropertyRelative(nameof(ShakeCameraAction.cameraShake)));
+            EditorGUILayout.PropertyField(targetProperty.FindPropertyRelative(nameof(ShakeCameraAction.waitForCompletion)));
         }
         public override void SummaryGUI(Rect position)
         {

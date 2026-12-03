@@ -26,18 +26,9 @@ namespace TUFF
         [Tooltip("Unity Event to call when the shake ends.")]
         public UnityEvent onShakeEnd;
 
-        public static void InvokeShake(CameraShake cameraShake, CameraFollow target, EventAction commandCallback = null)
+        public static void InvokeShake(CameraShake cameraShake, CameraFollow target)
         {
-            if (commandCallback != null)
-            {
-                UnityAction action = null;
-                action = () => {
-                    commandCallback.EndEvent();
-                    cameraShake.onShakeEnd.RemoveListener(action);
-                };
-                cameraShake.onShakeEnd.AddListener(action);
-            }
-            target.ShakeCamera(cameraShake);
+            if (target) target.ShakeCamera(cameraShake);
         }
     }
 }

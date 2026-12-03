@@ -349,6 +349,23 @@ namespace TUFF.TUFFEditor
             }
             indexProp.intValue = EditorGUI.IntPopup(position, label, indexProp.intValue, options, values);
         }
+        public static void DrawGUILayoutAssignMainCameraButton(SerializedProperty cameraProp)
+        {
+            if (cameraProp == null) return;
+            if (GUILayout.Button(new GUIContent("Assign Main Camera"), GUILayout.MaxWidth(200)))
+            {
+                Camera camera = Camera.main;
+                if (camera != null)
+                {
+                    if (camera.TryGetComponent<CameraFollow>(out var follow))
+                    {
+                        cameraProp.objectReferenceValue = follow;
+                    }
+                    else Debug.LogWarning($"Main Camera ({camera}) does not contain Camera Follow component!");
+                }
+                else Debug.LogWarning("No Main Camera found!");
+            }
+        }
     }
 }
 #endif
