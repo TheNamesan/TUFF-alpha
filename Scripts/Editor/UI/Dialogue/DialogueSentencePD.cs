@@ -32,9 +32,11 @@ namespace TUFF.TUFFEditor
                 }
                 if(property.FindPropertyRelative("voicebank").isExpanded)
                 {
-                    lines += 3;
+                    lines += 4;
                     var overrideColor = property.FindPropertyRelative("overrideTextColor");
                     if (overrideColor.boolValue) lines += 1;
+                    var overrideSpeakerIcon = property.FindPropertyRelative( nameof(DialogueSentence.overrideSpeakerIcon) );
+                    if (overrideSpeakerIcon.boolValue) lines += 1;
                 }
             }
             return (20f) + (20f * lines) + additionalHeight;
@@ -109,6 +111,14 @@ namespace TUFF.TUFFEditor
                     if (overrideColor.boolValue)
                     {
                         EditorGUI.PropertyField(rect, prop.FindPropertyRelative("customColor"));
+                        AddLine(ref rect);
+                    }
+                    var overrideSpeakerIcon = prop.FindPropertyRelative( nameof(DialogueSentence.overrideSpeakerIcon) );
+                    EditorGUI.PropertyField(rect, overrideSpeakerIcon);
+                    AddLine(ref rect);
+                    if (overrideSpeakerIcon.boolValue)
+                    {
+                        EditorGUI.PropertyField(rect, prop.FindPropertyRelative( nameof(DialogueSentence.speakerIcon) ));
                         AddLine(ref rect);
                     }
 

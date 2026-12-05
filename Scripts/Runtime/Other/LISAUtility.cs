@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 using UnityEngine.Localization.Settings;
 using UnityEngine.Localization.Tables;
 using DG.Tweening;
@@ -97,6 +98,17 @@ namespace TUFF
 
             rectTransform.pivot = pivot;                            // change the pivot
             rectTransform.localPosition -= deltaPosition;           // reverse the position change
+        }
+        /// <summary>
+        /// Set native size of image sprite using TUFF's UI canvas scaling.
+        /// </summary>
+        public static void SetImageCustomNativeSize(Image img)
+        {
+            if (img == null) return;
+            if (img.sprite == null) return;
+
+            float ratioSize = 10.4f;
+            img.rectTransform.sizeDelta = new Vector2(img.sprite.rect.width * ratioSize, img.sprite.rect.height * ratioSize);
         }
         public static object Port(object source, System.Type type)
         {

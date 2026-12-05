@@ -23,6 +23,7 @@ namespace TUFF
         public AdjustToPreferredTextSize textSizeAdjuster;
         public AdjustToOtherRect adjustToOtherRect;
         public RectTransform continuePrompt;
+        public Image speakerImage;
 
         public CanvasScaler parentCanvasScaler;
         private LayoutGroup rootLayout;
@@ -124,6 +125,22 @@ namespace TUFF
                                                   // the first sentence if displayed after a menu is closed.
             textboxInitiated = true;
             yield break;
+        }
+        private void SetSpeakerIcon()
+        {
+            Image speakerImg = speakerImage;
+            if (!speakerImg) return;
+            Sprite icon = dialogue.speakerIcon;
+            // Override
+            if (currentSentence < dialogue.sentences.Length)
+            {
+                var targetSentence = dialogue.sentences[currentSentence];
+                if (targetSentence.overrideSpeakerIcon)
+                    icon = targetSentence.speakerIcon;
+            }
+            speakerImg.sprite = icon;
+            speakerImg.enabled = icon != null;
+            LISAUtility.SetImageCustomNativeSize(speakerImg);
         }
         private void SetPosition()
         {
@@ -346,6 +363,7 @@ namespace TUFF
             DisplayContinuePrompt(false);
             SetVoicebank();
             SetTextColor();
+            SetSpeakerIcon();
             autoContinue = false;
             var savedTags = new List<TUFFTextParser.TagData>();
             string text = sentences[currentSentence];

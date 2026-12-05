@@ -25,6 +25,8 @@ namespace TUFF
         public FieldOriginType originType;
         [Tooltip("Reference to the GameObject who's speaking. The textbox appears above the GameObject.")]
         public Transform origin;
+        [Tooltip("Optional. Reference to the sprite to display alongside the textbox. Can stay null to remain invisible.")]
+        public Sprite speakerIcon;
         [Tooltip("The offset position to add to the textbox's world position.")]
         public Vector2 positionOffset;
         [Tooltip("The persistent GameObject who’s speaking.")]
@@ -93,6 +95,7 @@ namespace TUFF
                     textboxDialogue.origin = LISAUtility.GetPersistentOrigin(textboxDialogue.persistentOrigin);
                 }
             }
+            textboxDialogue.speakerIcon = dialogue.speakerIcon;
 
             if (commandCallback != null)
             {

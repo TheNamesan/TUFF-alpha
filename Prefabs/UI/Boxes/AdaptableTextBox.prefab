@@ -1,5 +1,80 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3145376605308822313
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5965999534210559568}
+  - component: {fileID: 650532190083257718}
+  - component: {fileID: 106798170217542799}
+  m_Layer: 5
+  m_Name: SpeakerImage
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &5965999534210559568
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3145376605308822313}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3977349091277980086}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 26, y: 10.399994}
+  m_SizeDelta: {x: 332.8, y: 332.8}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &650532190083257718
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3145376605308822313}
+  m_CullTransparentMesh: 1
+--- !u!114 &106798170217542799
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3145376605308822313}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &3356484203668117955
 GameObject:
   m_ObjectHideFlags: 0
@@ -31,7 +106,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3977349091277980086}
-  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -110,7 +184,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3977349091277980086}
-  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
@@ -199,6 +272,7 @@ MonoBehaviour:
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 90
   m_lineSpacingMax: 0
@@ -250,6 +324,8 @@ MonoBehaviour:
   minHeight: 0
   widthPadding: 0
   heightPadding: 0
+  disableWidthAdjust: 0
+  disableHeightAdjust: 0
 --- !u!114 &689972440919984983
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -298,10 +374,10 @@ RectTransform:
   m_Children:
   - {fileID: 7391968948626087341}
   - {fileID: 6073655095422252609}
+  - {fileID: 5965999534210559568}
   - {fileID: 4960774414495812294}
   - {fileID: 1582625446742062920}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -324,6 +400,7 @@ MonoBehaviour:
     textboxType: 0
     originType: 0
     origin: {fileID: 0}
+    speakerIcon: {fileID: 0}
     positionOffset: {x: 0, y: 0}
     persistentOrigin: 1
     fixedTextboxPosition: 0
@@ -337,16 +414,24 @@ MonoBehaviour:
       text: 
       voicebank: {fileID: 0}
       textSpeed: 0
+      overrideTextColor: 0
+      customColor: {r: 0, g: 0, b: 0, a: 0}
     - sentenceTextType: 0
       key: 
       text: 
       voicebank: {fileID: 0}
       textSpeed: 0
+      overrideTextColor: 0
+      customColor: {r: 0, g: 0, b: 0, a: 0}
     - sentenceTextType: 0
       key: 
       text: 
       voicebank: {fileID: 0}
       textSpeed: 0
+      overrideTextColor: 0
+      customColor: {r: 0, g: 0, b: 0, a: 0}
+    overrideTextColor: 0
+    customColor: {r: 1, g: 1, b: 1, a: 1}
     onDialogueEnd:
       m_PersistentCalls:
         m_Calls: []
@@ -359,6 +444,7 @@ MonoBehaviour:
   textSizeAdjuster: {fileID: 5690818181536512847}
   adjustToOtherRect: {fileID: 3085245913936673647}
   continuePrompt: {fileID: 1582625446742062920}
+  speakerImage: {fileID: 106798170217542799}
   parentCanvasScaler: {fileID: 0}
   skipTimeBuffer: 0.03
   skipTime: 0
@@ -496,6 +582,7 @@ MonoBehaviour:
     pitchMode: 0
     pitch: 1
     minPitch: 1
+  openInputDelay: 0
 --- !u!1 &6404946737798975592
 GameObject:
   m_ObjectHideFlags: 0
@@ -527,7 +614,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3977349091277980086}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -577,6 +663,7 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
+    serializedVersion: 3
     m_TransformParent: {fileID: 3977349091277980086}
     m_Modifications:
     - target: {fileID: 76239734300163834, guid: 65ffb613de84e9546b3fa5a450ee60ec, type: 3}
@@ -668,6 +755,9 @@ PrefabInstance:
       value: TyperArrow
       objectReference: {fileID: 0}
     m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 65ffb613de84e9546b3fa5a450ee60ec, type: 3}
 --- !u!224 &1582625446742062920 stripped
 RectTransform:

@@ -8,9 +8,16 @@ namespace TUFF.TUFFEditor
     [CustomPropertyDrawer(typeof(ShowDialogueAction))]
     public class ShowDialogueActionPD : EventActionPD
     {
+        SerializedProperty dialogueProp;
         public override void InspectorGUIContent()
         {
-            EditorGUILayout.PropertyField(targetProperty.FindPropertyRelative("dialogue"));
+            if (dialogueProp == null)
+            {
+                dialogueProp = targetProperty.FindPropertyRelative( nameof(ShowDialogueAction.dialogue) );
+                // Expand this prop when loaded for the first time
+                if (dialogueProp != null) dialogueProp.isExpanded = true;
+            }
+            EditorGUILayout.PropertyField(dialogueProp);
         }
         public override void SummaryGUI(Rect position)
         {
@@ -19,25 +26,28 @@ namespace TUFF.TUFFEditor
         private string GetSummaryText()
         {
             var action = targetObject as ShowDialogueAction;
-            if (action.dialogue == null) return "Empty Dialogue";
-            if (action.dialogue.sentences == null) return "Empty Dialogue";
-            if (action.dialogue.sentences.Length <= 0) return "Empty Dialogue";
+            Dialogue dialogue = action.dialogue;
+            if (dialogue == null) return "Empty Dialogue";
+            if (dialogue.sentences == null) return "Empty Dialogue";
+            if (dialogue.sentences.Length <= 0) return "Empty Dialogue";
             string origin = "";
+            string iconName = "";
             string sentence = "";
-            if (action.dialogue.textboxType == TextboxType.Fixed) origin = $"Fixed ({(action.dialogue.fixedTextboxPosition)}):";
-            else if (action.dialogue.originType == FieldOriginType.FromScene)
+            if (dialogue.textboxType == TextboxType.Fixed) origin = $"Fixed ({(dialogue.fixedTextboxPosition)}):";
+            else if (dialogue.originType == FieldOriginType.FromScene)
             {
-                origin = $"({action.dialogue.sentences.Length}){(action.dialogue.origin ? action.dialogue.origin.name : "Origin not assigned") }:";
+                origin = $"({dialogue.sentences.Length}){(dialogue.origin ? dialogue.origin.name : "Origin not assigned") }";
             }
-            else origin = $"({action.dialogue.sentences.Length}){ action.dialogue.persistentOrigin }:";
+            else origin = $"({dialogue.sentences.Length}){ dialogue.persistentOrigin }";
 
-            if (action.dialogue.sentences[0].sentenceTextType == SentenceTextType.Localized)
+            if (dialogue.speakerIcon) iconName = $" [{dialogue.speakerIcon.name}]";
+            if (dialogue.sentences[0].sentenceTextType == SentenceTextType.Localized)
             {
                 LISAUtility.CheckLocaleIsNotNull();
-                sentence = LISAUtility.GetLocalizedDialogueText(action.dialogue.sentences[0].key);
+                sentence = LISAUtility.GetLocalizedDialogueText(dialogue.sentences[0].key);
             }
-            else sentence = action.dialogue.sentences[0].text;
-            return $"{origin} { TUFFTextParser.ParseText(sentence) }";
+            else sentence = dialogue.sentences[0].text;
+            return $"{origin}{iconName}: { TUFFTextParser.ParseText(sentence) }";
         }
     }
 }

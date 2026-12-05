@@ -37,9 +37,9 @@ namespace TUFF.TUFFEditor
                 {
                     var originType = prop.FindPropertyRelative("originType");
                     AddLine(ref rect);
-                
+
                     EditorGUI.PropertyField(rect, originType);
-                
+
                     if ((FieldOriginType)originType.enumValueIndex == FieldOriginType.FromScene)
                     {
                         var origin = prop.FindPropertyRelative("origin");
@@ -53,12 +53,26 @@ namespace TUFF.TUFFEditor
                             Debug.LogWarning("Dialogue Origin is a Persistent Instance, changing OriginType to Persistent.");
                         }
                     }
-                    else if((FieldOriginType)originType.enumValueIndex == FieldOriginType.FromPersistentInstance)
+                    else if ((FieldOriginType)originType.enumValueIndex == FieldOriginType.FromPersistentInstance)
                     {
                         AddLine(ref rect);
                         EditorGUI.PropertyField(rect, prop.FindPropertyRelative("persistentOrigin"));
                     }
                     AddLine(ref rect);
+                    rect.width *= 0.5f;
+                    rect.height = 60f;
+                    // Using object field to display big preview
+                    var speakerIconProp = prop.FindPropertyRelative(nameof(Dialogue.speakerIcon));
+                    speakerIconProp.objectReferenceValue = (Sprite)EditorGUI.ObjectField(rect, 
+                        new GUIContent(speakerIconProp.displayName, speakerIconProp.tooltip), 
+                        speakerIconProp.objectReferenceValue,
+                        typeof(Sprite), 
+                        false);
+                    rect.width *= 2f;
+                    rect.height = 20f;
+                    AddLine(ref rect);
+                    AddLine(ref rect);
+                    AddLine(ref rect); // three lines to account for extra height
                     EditorGUI.PropertyField(rect, prop.FindPropertyRelative("positionOffset"));
                     AddLine(ref rect);
                 }

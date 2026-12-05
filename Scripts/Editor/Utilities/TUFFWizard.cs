@@ -65,12 +65,9 @@ namespace TUFF.TUFFEditor
             Selection.activeTransform.TryGetComponent(out rect);
             if (rect == null) return;
             img = rect.GetComponentInChildren<Image>();
-            
-            if (img == null) return;
-            if (img.sprite == null) return;
 
-            float ratioSize = 10.4f;
-            rect.sizeDelta = new Vector2(img.sprite.rect.width * ratioSize, img.sprite.rect.height * ratioSize);
+            Undo.RecordObject(rect, "Set Graphic Native Size");
+            LISAUtility.SetImageCustomNativeSize(img);
         }
         [MenuItem("TUFF/Sprites/Apply Platform Physics Shape")]
         public static void ApplyPlatformPhysicsShape()
